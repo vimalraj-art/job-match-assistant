@@ -1,0 +1,44 @@
+VIMAL RAJ MATTE
+vimalrajm094@gmail.com | +91-9391436682 | linkedin.com/in/vimalraj-m-20s
+PROFESSIONAL SUMMARY
+AI/GenAI Developer with strong foundation in Python, LLMs, and prompt engineering. Built production-ready AI applications connecting real human problems with intelligent solutions. Passionate about leveraging generative AI to create meaningful user experiences. Quick learner with hands-on experience across the full AI development stack—from API integration to model optimization.
+TECHNICAL SKILLS
+Languages: Python, JavaScript, HTML, CSS
+AI/GenAI: Large Language Models (LLMs), Prompt Engineering, Generative AI, Anthropic Claude API, Google Vertex AI, Natural Language Processing (NLP), Machine Learning
+Frameworks & Libraries: Django, LangChain, ReportLab, Scikit-learn, Pandas, NumPy
+Tools & Platforms: VS Code, Git/GitHub, Google Cloud Platform.
+PROJECTS
+HOPE – Your Emotional Support Companion (AI-Powered Mental Wellness App)
+Problem Addressed: Millions struggle with stress, anxiety, depression, and loneliness. Mental health services are expensive, inaccessible, and fragmented. People feel unheard and emotionally unsupported.
+Architected comprehensive mental wellness platform with 5 core AI-driven features: emotional check-in, anonymous listener matching, AI emotional journal, therapist booking, and wellness library
+Implemented NLP (Natural Language Processing) to analyze user emotions, detect stress levels, identify emotional patterns, and provide personalized coping tips
+Built Machine Learning recommendation engine to intelligently match users with empathetic listeners based on mood, language, preferences, and similar backgrounds
+Designed predictive analytics module to detect emotional decline, forecast support needs, and proactively recommend therapy, breathing exercises, and support groups
+Created personalized recommendation engine for meditation, wellness content, motivational resources, and coping strategies based on user behavior patterns
+Designed intuitive UI with user personas (students, professionals) and developed user flows for seamless emotional support experience
+Impact: Addresses critical gap in accessible mental health support using AI + human connection. Empowers users to share anonymously, find emotional support, and access professional help affordably.
+Task Manager Web Application
+Built full CRUD application using Django framework with SQLite database for persistent task storage and retrieval
+Implemented Django ORM for efficient database queries, data modeling, and relational data management
+Gained hands-on backend development experience in application architecture, REST principles, and project structuring
+Crop Yield Prediction Model
+Developed machine learning models (Linear Regression, Decision Trees, Random Forests) for agricultural yield forecasting and predictive analytics
+Preprocessed government agricultural datasets with feature engineering to improve model accuracy and predictive power
+Deployed trained model for real-world yield prediction, enabling farmers to make data-driven agricultural decisions
+CERTIFICATIONS & ACHIEVEMENTS
+Google Cloud Prompt Design in Vertex AI (Skill Badge) – Completed hands-on labs and assessments in prompt engineering best practices
+Generative AI Course (Google Courses) – Comprehensive generative AI training with practical labs, hands-on exercises, and assessments
+Microsoft AI Skill Competency Certificate (SIDH - Skill India Digital Hub) – Certified in AI Fundamentals - SOAR (AI to Acquire) Level 3 | NSQF Level 3
+AI Foundation Course – Completed foundational AI curriculum via JioPC and Jio Institute platforms
+EDUCATION
+Bachelor of Technology (BTech) in Data Science
+Malla Reddy Institute of Technology and Science, 2020–2024 | CGPA: 6.84
+Intermediate (12th Grade)
+TSWREIS Junior College, 2018–2020 | Percentage: 65%
+CORE COMPETENCIES
+AI Problem-Solving & Product-Driven Development
+NLP, Machine Learning, & Predictive Analytics
+End-to-End Application Development (Backend + Frontend + AI)
+Full AI Pipeline: Data → Model → Deployment → User Impact
+API Integration & LLM/GenAI Integration
+Critical Thinking & Data-Driven Decision Making
