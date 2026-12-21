@@ -1,3 +1,6 @@
+import re
+from fastapi import HTTPException
+from pydantic import BaseModel
 import sqlite3
 from fastapi import FastAPI
 
@@ -32,3 +35,67 @@ def list_applications():
     """).fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+MY_SKILLS = [
+    "python", "llm", "langchain", "gemini", "openai", "nlp",
+    "machine learning", "generative ai", "prompt engineering",
+    "sql", "git", "fastapi",
+]
+SKIP_WORDS = ["senior", "sr.", "lead", "principal", "manager", "architect", "head"]
+
+
+@app.get("/matches")
+def matches(limit: int = 10):
+    conn = get_conn()
+    rows = conn.execute(
+        "SELECT id, title, company, description, url FROM jobs"
+    ).fetchall()
+    conn.close()
+
+    results = []
+    seen = set()
+    for r in rows:
+        title = r["title"].lower()
+        if any(word in title for word in SKIP_WORDS):
+            continue
+        key = (title, r["company"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        text = r["description"].lower()
+        found = [
+            s for s in MY_SKILLS
+            if re.search(r"\b" + re.escape(s) + r"\b", text)
+        ]
+        results.append({
+            "score": len(found),
+            "title": r["title"],
+            "company": r["company"],
+            "matched_skills": found,
+            "url": r["url"],
+        })
+
+    results.sort(key=lambda x: x["score"], reverse=True)
+    return results[:limit]
+
+class NewApplication(BaseModel):
+    job_id: str
+    status: str = "applied"
+
+
+@app.post("/applications")
+def add_application(app_data: NewApplication):
+    conn = get_conn()
+    job = conn.execute(
+        "SELECT id FROM jobs WHERE id = ?", (app_data.job_id,)
+    ).fetchone()
+    if job is None:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Job not found")
+    conn.execute(
+        "INSERT INTO applications (job_id, status) VALUES (?, ?)",
+        (app_data.job_id, app_data.status),
+    )
+    conn.commit()
+    conn.close()
+    return {"message": "Saved"}
