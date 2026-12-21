@@ -25,6 +25,8 @@ Python, SQLite, FastAPI, Docker, sentence-transformers, Gemini API
     docker run -p 8000:8000 -v ${PWD}/jobs.db:/app/jobs.db job-match-assistant
 
 ## What I learned
-[2-3 honest sentences: for example, what broke, how you fixed it]
+- SQL: I used JOINs to link a jobs table and an applications table, so the tracker shows titles and companies instead of raw ids.
+- LLM APIs: Gemini's answer got cut off mid-sentence. I found it had hit the token limit, so I raised max_output_tokens and added a finish-reason check.
+- Docker: my build failed because a COPY line had no destination. I learned how each Dockerfile line works and fixed it.
 
 Job data provided by Adzuna.
