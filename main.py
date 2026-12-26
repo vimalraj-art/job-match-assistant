@@ -1,4 +1,5 @@
 import re
+import os
 from fastapi import HTTPException
 from pydantic import BaseModel
 import sqlite3
@@ -11,6 +12,32 @@ def get_conn():
     conn = sqlite3.connect("jobs.db")
     conn.row_factory = sqlite3.Row # rows behave like dictionaries
     return conn
+from fetch_jobs import fetch_jobs
+from db import create_table, save_jobs
+
+
+def init_data():
+    create_table()
+    conn = get_conn()
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS applications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            job_id TEXT,
+            status TEXT
+        )
+    """)
+    conn.commit()
+    count = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
+    conn.close()
+    if count == 0:
+        try:
+            for q in ["AI engineer fresher", "GenAI developer", "LLM engineer"]:
+                save_jobs(fetch_jobs(query=q, country="in", pages=1))
+        except Exception as e:
+            print("Could not fetch jobs:", e)
+
+
+init_data()
 
 @app.get("/")
 def home():
@@ -89,6 +116,8 @@ def add_application(app_data: NewApplication):
     job = conn.execute(
         "SELECT id FROM jobs WHERE id = ?", (app_data.job_id,)
     ).fetchone()
+    if os.getenv("ENABLE_WRITES", "true") != "true":
+        raise HTTPException(status_code=403, detail="Writes are disabled on this server")
     if job is None:
         conn.close()
         raise HTTPException(status_code=404, detail="Job not found")
